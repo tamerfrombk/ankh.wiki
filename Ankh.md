@@ -24,7 +24,7 @@ In Ankh, `nil` is the keyword to represent the absence of a value. It's just lik
 
 ### Number
 
-In Ankh, all numbers are represented as 64 bit IEEE-754 double precision floating point numbers. This means that Ankh does not differentiate between integers and floating point numbers when performing calculations. However, there are times where you want to ensure the number you have is an integer. To ensure that a number is an integer, use the built-in `int()` function. 
+In Ankh, all numbers are represented as 64 bit IEEE-754 double precision floating point numbers. This means that Ankh does not differentiate between integers and floating point numbers when performing calculations. However, there are times (like array indexing) where you want to ensure the number you have is an integer. To ensure that a number is an integer, use the built-in `int()` function. 
 
 ```
 let pi = 3.14
@@ -55,7 +55,7 @@ let name = "Jones"
 let n = name[2]
 ```
 
-Note that Ankh doesn't have a character type like some other languages do; indexing a string just returns a singleton string.
+Note that Ankh doesn't have a character type like some other languages do: indexing a string just returns a singleton string.
 
 String indexes must be integers and must be greater than zero and less than the string's length. You can obtain a string's length using the builtin `len` function.
 
@@ -91,9 +91,11 @@ let milk = groceryList[0]
 
 Array indexes must be integers that are greater than or equal to zero and less than the length of that array. You can obtain an array's length using the builtin `len` function.
 
+Note that arrays are heterogeneous in Ankh; that is, they can hold elements of different types.
+
 ### Dictionary
 
-Dictionaries are an implementation of hash tables; they are analogous to the object type in JavaScript. The caveat here is that the keys to dictionaries are required to be `string`s. 
+Dictionaries are an implementation of hash tables; they are analogous to the object type in JavaScript.
 
 ```
 let menu = {
@@ -115,13 +117,15 @@ let menu = {
 let priceOfChocolate = menu["chocolate"]
 ```
 
-Since dictionaries can only have string keys, indexing a dictionary can only be done using an expression that evaluates to a string. If the key is not present in the dictionary, `nil` is returned.
+Since dictionaries can only have string keys, indexing a dictionary can only be done using an expression that evaluates to a string. If the key is not present in the dictionary, `nil` is returned. The values in dictionaries can be any expression including other dictionaries.
 
-You can obtain a dict's length using the builtin `len` function.
+You can obtain a dict's size using the builtin `len` function.
+
+What happens if you need to use a key with a space in it? That won't work with the above syntax since Ankh expects the key to be an identifier and identifiers cannot have spaces. Enter expression keys...
 
 #### Expression Keys
 
-Ankh also supports dictionary expression keys like JavaScript:
+Ankh also supports dictionary expression keys that are analogous to JavaScript:
 
 ```
 let menu = {
@@ -131,14 +135,16 @@ let menu = {
 
 Inflation is a bitch huh? :) More seriously, this creates a dictionary with the `"vanilla"` key in it.
 
+We can use expression keys to dynamically generate keys inside of a dictionary or to create keys that have spaces in their name.
+
 While expression keys are powerful, they come with a few limitations. Violating any of these limitations is an error:
 
 1. Expression keys are limited to one expression per key.
-2. Expression keys must always evaluate to strings.
+2. Expression keys must always evaluate to strings since dictionaries can only hold string keys.
 
 ## Statements
 
-Ankh is a statement oriented language. In Ankh, semicolons can optionally terminate a statement.
+Ankh is a statement oriented language. In Ankh, semicolons can optionally terminate a statement. There are a few edge cases where a semicolon is required however. I'll point them out as necessary.
 
 ### Variable Declaration
 
@@ -151,7 +157,7 @@ export MY_ENV="value"
 
 `let` defines a new variable in the local scope and initializes it with the provided value. In Ankh, initializing a variable is mandatory. 
 
-`export` variables are a little different. In addition to declaring the variable in the same manner as `let`, it puts the value of the variable into the program's environment. Note that assigning to an `export`ed environment does not change the exported value any further.
+`export` variables are a little different. In addition to declaring the variable in the same manner as `let`, it puts the value of the variable into the program's environment. In this case, the program's environment would have the variable `MY_ENV` added with the value of `value`. Note that assigning to an `export`ed environment does not change the exported value any further.
 
 Speaking of assignments...
 
@@ -168,11 +174,7 @@ print(a) # this prints "42"
 
 As you see, Ankh does not bind a variable to a type on declaration so types can be changed dynamically. 
 
-Variables can be assigned to themselves like this:
-
-```
-
-```
+Variables that are assigned to themselves (e.g. `i = i + 1`) will simply mutate that variable.
 
 ### If/Else
 
@@ -247,8 +249,77 @@ for {
 
 ### Block
 
-See that example of the while loop right before this section? The loop is enclosed in curly braces. In Ankh, curly braces can be used to open a brand new scope. These scopes are called blocks.
+See that example of the while loop right before this section? The loop is enclosed in curly braces. In Ankh, curly braces can be used to open a brand new scope. These scopes are called blocks and blocks can be created dynamically.
 
 ### Break
 
-Sometimes, we want to break out of a loop early. A break statement performs very similarly 
+Sometimes, we want to break out of a loop early. A break statement performs very similarly to its C language counterpart:
+
+```
+let i = 0
+while true {
+    if i == 2 {
+        break
+    }
+    i = i + 1
+}
+```
+
+### Increment/Decrement
+
+We've been writing `i = i + 1` a few times now. We can reduce this to `++i` to increment i.
+
+To decrement `i`, the syntax would be `--i`. Note that _unlike_ C, Ankh insists operator(++)/operator(--) remain as prefixes. Also _unlike_ C, these operations are statements so something like this is illegal in Ankh:
+
+```
+let i = 0
+while ++i < 2 {
+
+}
+```
+
+### Compound Assignment
+
+Similar to increment/decrement, Ankh supports the following 4 operators: `+=`, `-=`, `*=`, `/=`. For example:
+
+```
+let i = 0
+i += 1 # is now equal to 1
+```
+
+### Function Declaration
+
+Ankh is a procedural programming language so we need some way of writing procedures. Here's the syntax:
+
+```
+fn add(a, b) {
+    return a + b
+}
+```
+
+In Ankh, functions are declared with the `fn` keyword. `add` is the name of the function and `a` and `b` are the functions parameters.
+
+See the `return` statement there? That allows the function to return the value of adding the two parameters.
+
+In Ankh, the `return` keyword is not required. If a return is not present, the function will simply return `nil` when it is called.
+
+### Lambdas
+
+Lambdas are just like function declarations but they have two differences:
+
+1. Lambdas are anonymous -- they literally don't have a name
+2. Lambdas are expressions -- they can appear anywhere an expression can.
+
+Here is an example of one:
+
+```
+let sum = fn (a, b) {
+    return a + b
+}
+
+let value = sum(1, 1) # value == 2
+```
+
+In this example, we're creating a lambda taking two parameters and assigning it to `sum`. `sum` can now be called like a function.
+
+Note how the syntax reflects how close lambdas and function definitions really are. That's why I decided to leave lambdas last.
