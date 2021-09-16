@@ -39,6 +39,8 @@ let name = "Jones"
 let n = name[2]
 ```
 
+Note that Ankh doesn't have a character type like some other languages do; indexing a string just returns a singleton string.
+
 String indexes must be integers and must be greater than zero and less than the string's length. You can obtain a string's length using the builtin `len` function.
 
 ### Array
@@ -75,8 +77,8 @@ Dictionaries are an implementation of hash tables; they are analogous to the obj
 
 ```
 let menu = {
-    "vanilla" : 2.50,
-    "chocolate" : 3.00
+    vanilla : 2.50,
+    chocolate : 3.00
 }
 ```
 
@@ -86,8 +88,8 @@ Dictionaries can be indexed using the [] operator:
 
 ```
 let menu = {
-    "vanilla" : 2.50,
-    "chocolate" : 3.00
+    vanilla : 2.50,
+    chocolate : 3.00
 }
 
 let priceOfChocolate = menu["chocolate"]
