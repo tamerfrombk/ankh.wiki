@@ -1,6 +1,8 @@
 Ankh is a procedural programming language with an emphasis on simplicity.
 
-We'll start our tour of the Ankh language by first looking at expressions and moving our way up to statements.
+To get a feeling of what ankh is like, have a look at some of [the examples](https://github.com/tamerfrombk/ankh/tree/master/examples)
+
+We'll start our tour of the Ankh language by first looking at expressions and moving our way up to statements. 
 
 ## Comments
 
