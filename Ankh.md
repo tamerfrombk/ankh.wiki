@@ -1,6 +1,44 @@
 Ankh is a procedural programming language with an emphasis on simplicity.
 
-To get a feeling of what ankh is like, have a look at some of [the examples](https://github.com/tamerfrombk/ankh/tree/master/examples)
+To get a feeling of what writing Ankh would be like, have a look at some of [the examples](https://github.com/tamerfrombk/ankh/tree/master/examples).
+
+Here's a freebie example:
+
+```
+#!/usr/bin/env anksh
+
+# if we find whitespace, then we got passed a sentence, not a word
+fn isWord(str) {
+    let n = len(word)
+    if n == 0 {
+        return false;
+    }
+
+    while n >= 0 {
+        if str[n] == " " {
+            return false
+        }
+        --n
+    }
+
+    return true
+}
+
+fn toPigLatin(word) {
+    if isWord(word) {
+        return word[0] + word[1:]
+    }
+
+    return nil
+}
+
+let words = ["foo", "bar", "baz"]
+for let i = 0; i < len(words); ++i {
+    print(toPigLatin(words[i]))
+}
+```
+
+The above script will print the pig latin form of the words "foo", "bar", and "baz".
 
 We'll start our tour of the Ankh language by first looking at expressions and moving our way up to statements. 
 
