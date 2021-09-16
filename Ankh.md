@@ -2,11 +2,11 @@ Ankh is a procedural programming language with an emphasis on simplicity.
 
 We'll start our tour of the Ankh language by first looking at expressions and moving our way up to statements.
 
-### Expressions
+## Expressions
 
 In Ankh, all expressions are one of the following types: `number`, `string`, `boolean`, `lambda`, `array`, `dictionary`, and `nil`.
 
-#### Array
+### Array
 
 Arrays are analogous to the array type in JavaScript.
 
@@ -34,7 +34,7 @@ let milk = groceryList[0]
 
 Array indexes must be integers that are greater than or equal to zero and less than the length of that array.
 
-#### Dictionary
+### Dictionary
 
 Dictionaries are an implementation of hash tables; they are analogous to the object type in JavaScript. The caveat here is that the keys to dictionaries are required to be `string`s. 
 
