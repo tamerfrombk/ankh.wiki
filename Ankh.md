@@ -8,7 +8,38 @@ In Ankh, all expressions are one of the following types: `number`, `string`, `bo
 
 ### Number
 
-In Ankh, all numbers are 64 bit IEEE-754 double precision floating point numbers. To ensure that a number is an integer, use the built-in `int()` function.
+In Ankh, all numbers are 64 bit IEEE-754 double precision floating point numbers. To ensure that a number is an integer, use the built-in `int()` function:
+
+```
+let pi = 3.14
+
+let three = int(pi) # contains the number 3
+```
+
+### String
+
+Strings are the bread and butter of Ankh. They're denoted by double quotes:
+
+```
+let name = "Tamer"
+```
+
+Strings can be concatenated using operator(+):
+
+```
+let foo = "foo"
+let bar = "bar"
+let foobar = foo + bar
+```
+
+They can also be indexed using the [] operator:
+
+```
+let name = "Jones"
+let n = name[2]
+```
+
+String indexes must be integers and must be greater than zero and less than the string's length. You can obtain a string's length using the builtin `len` function.
 
 ### Array
 
@@ -36,7 +67,7 @@ let groceryList = ["milk", "eggs", "bread"]
 let milk = groceryList[0]
 ```
 
-Array indexes must be integers that are greater than or equal to zero and less than the length of that array.
+Array indexes must be integers that are greater than or equal to zero and less than the length of that array. You can obtain an array's length using the builtin `len` function.
 
 ### Dictionary
 
@@ -62,7 +93,9 @@ let menu = {
 let priceOfChocolate = menu["chocolate"]
 ```
 
-Since dictionaries can only have string keys, indexing a dictionary can only be done using an expression that evaluates to a string.
+Since dictionaries can only have string keys, indexing a dictionary can only be done using an expression that evaluates to a string. If the key is not present in the dictionary, `nil` is returned.
+
+You can obtain a dict's length using the builtin `len` function.
 
 #### Expression Keys
 
