@@ -60,7 +60,7 @@ let priceOfChocolate = menu["chocolate"]
 
 Since dictionaries can only have string keys, indexing a dictionary can only be done using an expression that evaluates to a string.
 
-##### Expression Keys
+#### Expression Keys
 
 Ankh also supports dictionary expression keys like JavaScript:
 
