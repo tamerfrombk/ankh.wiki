@@ -6,6 +6,10 @@ We'll start our tour of the Ankh language by first looking at expressions and mo
 
 In Ankh, all expressions are one of the following types: `number`, `string`, `boolean`, `lambda`, `array`, `dictionary`, and `nil`.
 
+### Number
+
+In Ankh, all numbers are 64 bit IEEE-754 double precision floating point numbers. To ensure that a number is an integer, use the built-in `int()` function.
+
 ### Array
 
 Arrays are analogous to the array type in JavaScript.
