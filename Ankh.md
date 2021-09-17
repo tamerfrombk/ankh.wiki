@@ -97,11 +97,11 @@ let n = name[2]
 
 Note that Ankh doesn't have a character type like some other languages do: indexing a string just returns a singleton string.
 
-String indexes must be integers and must be greater than zero and less than the string's length. You can obtain a string's length using the builtin `len` function.
+String indexes must be integers and must be greater than zero and less than the string's length. You can obtain a string's length using the builtin [`len`](https://github.com/tamerfrombk/ankh/wiki/Ankh:-Built-In-Functions#len) function.
 
 ### Boolean
 
-Booleans are declared using the `true` and `false` keywords.
+Booleans are declared using the `true` and `false` keywords. Note that Ankh does not implicitly convert booleans to other types like C++ does for example. To get the integer value of a boolean, use the [`int`](https://github.com/tamerfrombk/ankh/wiki/Ankh:-Built-In-Functions#int) function.
 
 ### Array
 
@@ -131,7 +131,7 @@ let milk = groceryList[0]
 
 Array indexes must be integers that are greater than or equal to zero and less than the length of that array. You can obtain an array's length using the builtin `len` function.
 
-Note that arrays are heterogeneous in Ankh; that is, they can hold elements of different types.
+Note that arrays are heterogeneous in Ankh; that is, they can hold elements of different types. To append to an array, use the [`append()`](https://github.com/tamerfrombk/ankh/wiki/Ankh:-Built-In-Functions#append) function.
 
 ### Dictionary
 
