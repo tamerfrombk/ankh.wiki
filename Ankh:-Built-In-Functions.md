@@ -27,4 +27,23 @@ These functions must be called with the _exact_ number of arguments, in the corr
     - `arg: number | bool`
 * Returns:
     - the number 
-* Description: prints the supplied argument to `stdout`
+* Description: casts the supplied argument into a 64 bit signed integer `number`. If the argument supplied is a floating point, the argument is essentially `floor`ed. If the argument is a boolean, `true` evaluates to a `1` and `false` to a `0`.
+
+#### append
+
+* Signature: `append(container, value)`
+* Arguments:
+    - `container: string | array`
+    - `value:    any`
+* Returns:
+    - the newly updated `container` 
+* Description: appends the `value` to the `container`. If the container is a string, [`str()`](/#str) is called and the result of that call is appended to the string. If the container is an array, the element is simply added to the end of the array.
+
+#### str
+
+* Signature: `str(value)`
+* Arguments:
+    - `value:    any`
+* Returns:
+    - the string representation of the value
+* Description: stringifies the value and returns the result of that
