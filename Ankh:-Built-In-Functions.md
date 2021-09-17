@@ -1,6 +1,6 @@
 Welcome to the Ankh built in function documentation. 
 
-These functions must be called with the _exact_ number of arguments, in the correct order, and each argument must be the correct type. If any of these conditions don't hold, the interpreter will panic and exit with a failure code.
+These functions must be called with the _exact_ number of arguments, in the correct order, and each argument must be the correct type. If any of these conditions aren't met, the interpreter will panic and exit with a failure code.
 
 #### print
 
