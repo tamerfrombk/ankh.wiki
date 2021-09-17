@@ -64,7 +64,7 @@ In Ankh, `nil` is the keyword to represent the absence of a value. It's just lik
 
 ### Number
 
-In Ankh, all numbers are represented as 64 bit IEEE-754 double precision floating point numbers. This means that Ankh does not differentiate between integers and floating point numbers when performing calculations. However, there are times (like array indexing) where you want to ensure the number you have is an integer. To ensure that a number is an integer, use the built-in `int()` function. 
+In Ankh, all numbers are represented as 64 bit IEEE-754 double precision floating point numbers. This means that Ankh does not differentiate between integers and floating point numbers when performing calculations. However, there are times (like array indexing) where you want to ensure the number you have is an integer. To ensure that a number is an integer, use the built-in [`int()`](-Built-In-Functions#int) function. 
 
 ```
 let pi = 3.14
