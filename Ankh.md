@@ -1,4 +1,4 @@
-Ankh is a procedural scripting programming language with an emphasis on simplicity, reproducibility, and readability. Today's programming languages are ginormous beasts of antiquity with years of cruft baked into them as well as massive runtimes to support code execution, compiling, linking, package management, and more. These types of languages tend to accumulate bad syntax and are forced to stick with it in fear of breaking things. New languages are freed from these concerns and can learn lessons from their ancestors. Each new language thinks it has its design right and Ankh is no exception :) 
+Ankh is a strictly evaluated, procedural, scripting programming language with an emphasis on simplicity, reproducibility, and readability. Today's programming languages are ginormous beasts of antiquity with years of cruft baked into them as well as massive runtimes to support code execution, compiling, linking, package management, and more. These types of languages tend to accumulate bad syntax and are forced to stick with it in fear of breaking things. New languages are freed from these concerns and can learn lessons from their ancestors. Each new language thinks it has its design right and Ankh is no exception :) 
 
 I believe Ankh is on the right track because it adheres to one policy very strictly: internal consistency. A strong internal consistency in the language means a simpler language and all of the benefits (and drawbacks) of that. Ankh attempts to balance the following while adhering to internal consistency of its language rules:
 
@@ -6,8 +6,9 @@ I believe Ankh is on the right track because it adheres to one policy very stric
 2. semantic complexity - having fewer semantic rules that apply to as many productions as possible. This keeps the learning curve low.
 3. syntactic sugar - these are "nice to haves" that offer users more convenience at the cost of adding semantic complexity. For example, including a `while` loop and `for` loop instead of just using `for`. Sometimes, it's just easier to read a `while` loop.
 4. principle of least surprise - once you learn one of Ankh's rules, it's easy to follow the logic to learn another.
+5. strong error reporting - Ankh tries to get you back and running quickly by being as precise as possible to what went wrong
 
-In order to achieve these goals, Ankh borrows features from many languages: C, Javascript, and Python.
+In order to achieve these goals, Ankh borrows features from many languages like C, Javascript, and Python while adding some new ideas into the mix.
 
 To get a feeling of what writing Ankh would be like, have a look at some of [the examples](https://github.com/tamerfrombk/ankh/tree/master/examples).
 
@@ -60,6 +61,26 @@ Actually, before learning to write code in Ankh, let's learn how to document the
 ```
 
 Ankh does not have special syntax for block comments.
+
+## Arithmetic
+
+Ankh supports the following operators for arithmetic which follow PEMDAS: `+`, `-`, `*`, `/`.
+
+All of the operators, with the exception of `+` work exclusively with `number`s and return the newly evaluated result. `+` can also be used to concatenate `string`s as well as add two `number`s together. Both operands must be the same legal type.
+
+## Comparison
+
+Ankh also supports the following comparison operators: `<`, `<=`, `>`, `>=`. These operators work for `number`s and `string`s and return a `bool` result; both operands must be the same legal type. For `number`s, the comparison operators work as expected. For `string`s, they are lexicographically compared. 
+
+## Equality
+
+Ankh also has `==` and `!=` operators to check for the equality and lack thereof between two expressions. These operators are defined for `number`, `string`, `bool`, and `nil`; both operands must be the same legal type.
+
+## Logical
+
+Ankh has the following logical operators: `&&`, `||`, `!`. These operators only work on `bool`s; both operands must be `bool`s. 
+
+Note that _unlike_ most other languages, Ankh does _not_ short circuit the evaluation of these operators.
 
 ## Expressions
 
