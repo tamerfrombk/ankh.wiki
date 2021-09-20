@@ -427,6 +427,17 @@ print(i) # prints 10
 
 Here, `i` was declared outside the block and is therefore accessible outside of it.
 
+### Range For (Not Yet Implemented)
+
+Range for loops are a pretty common language feature that allows us to iterate over containers more easily:
+
+```
+let myArray = [1,2,3]
+for n : myArray {
+    print n
+}
+```
+
 ### Break
 
 Sometimes, we want to break out of a loop early. A break statement performs very similarly to its C language counterpart:
