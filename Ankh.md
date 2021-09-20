@@ -480,7 +480,7 @@ let i = 0
 i += 1 # is now equal to 1
 ```
 
-### Function Declaration
+### Functions
 
 Ankh is a procedural programming language so we need some way of writing procedures. Here's the syntax:
 
