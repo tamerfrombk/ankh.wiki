@@ -74,11 +74,11 @@ Ankh also supports the following comparison operators: `<`, `<=`, `>`, `>=`. The
 
 ## Equality
 
-Ankh also has `==` and `!=` operators to check for the equality and lack thereof between two expressions. These operators are defined for `number`, `string`, `bool`, and `nil`; both operands must be the same legal type.
+Ankh also has `==` and `!=` operators to check for the equality and lack thereof between two expressions. These operators are defined for `number`, `string`, `bool`, and `nil` and return a `bool` after being evaluated; both operands must be the same legal type.
 
 ## Logical
 
-Ankh has the following logical operators: `&&`, `||`, `!`. These operators only work on `bool`s; both operands must be `bool`s. 
+Ankh has the following logical operators: `&&`, `||`, `!`. These operators only work on `bool`s and will return a `bool`; both operands must be `bool`s. 
 
 Note that _unlike_ most other languages, Ankh does _not_ short circuit the evaluation of these operators.
 
