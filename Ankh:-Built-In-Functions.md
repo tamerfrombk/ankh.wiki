@@ -59,6 +59,8 @@ These functions must be called with the _exact_ number of arguments, in the corr
 
 #### forEach
 
+UNIMPLEMENTED
+
 * Signature: `forEach(container, callback)`
 * Arguments:
     - `container:    dict|string|array`
