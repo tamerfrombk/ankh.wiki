@@ -56,3 +56,13 @@ These functions must be called with the _exact_ number of arguments, in the corr
 * Returns:
     - the keys of the supplied dictionary as an array
 * Description: collects the keys of the supplied dictionary as an array
+
+#### forEach
+
+* Signature: `forEach(container, callback)`
+* Arguments:
+    - `container:    dict|string|array`
+    - `callback`:    callable`
+* Returns:
+    - `nil`
+* Description: applies the callback for each element in the container. For `strings` and `arrays`, the supplied callback must be unary. For `dict`s, the callback must be binary.
