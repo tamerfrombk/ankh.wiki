@@ -1,4 +1,4 @@
-Ankh is a procedural programming language with an emphasis on simplicity. Today's programming languages are ginormous beasts of antiquity with years of cruft baked into them as well as massive runtimes to support code execution, compiling, linking, package management, and more. These types of languages tend to accumulate bad syntax and are forced to stick with it in fear of breaking things. New languages are freed from these concerns and can learn lessons from their ancestors. Each new language thinks it has its design right and Ankh is no exception :) 
+Ankh is a procedural scripting programming language with an emphasis on simplicity, reproducibility, and readability. Today's programming languages are ginormous beasts of antiquity with years of cruft baked into them as well as massive runtimes to support code execution, compiling, linking, package management, and more. These types of languages tend to accumulate bad syntax and are forced to stick with it in fear of breaking things. New languages are freed from these concerns and can learn lessons from their ancestors. Each new language thinks it has its design right and Ankh is no exception :) 
 
 I believe Ankh is on the right track because it adheres to one policy very strictly: internal consistency. A strong internal consistency in the language means a simpler language and all of the benefits (and drawbacks) of that. Ankh attempts to balance the following while adhering to internal consistency of its language rules:
 
@@ -6,6 +6,8 @@ I believe Ankh is on the right track because it adheres to one policy very stric
 2. semantic complexity - having fewer semantic rules that apply to as many productions as possible. This keeps the learning curve low.
 3. syntactic sugar - these are "nice to haves" that offer users more convenience at the cost of adding semantic complexity. For example, including a `while` loop and `for` loop instead of just using `for`. Sometimes, it's just easier to read a `while` loop.
 4. principle of least surprise - once you learn one of Ankh's rules, it's easy to follow the logic to learn another.
+
+In order to achieve these goals, Ankh borrows features from many languages: C, Javascript, and Python.
 
 To get a feeling of what writing Ankh would be like, have a look at some of [the examples](https://github.com/tamerfrombk/ankh/tree/master/examples).
 
