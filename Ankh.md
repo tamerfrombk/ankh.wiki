@@ -441,6 +441,7 @@ Of course, this is just syntactic sugar for the following:
 
 ```
 for let i = 0; i < len(myArray); ++i {
+    let n = myArray[i]
     print(n)
 }
 ```
