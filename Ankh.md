@@ -434,7 +434,14 @@ Range for loops are a pretty common language feature that allows us to iterate o
 ```
 let myArray = [1,2,3]
 for n : myArray {
-    print n
+    print(n)
+}
+```
+Of course, this is just syntactic sugar for the following:
+
+```
+for let i = 0; i < len(myArray); ++i {
+    print(n)
 }
 ```
 
