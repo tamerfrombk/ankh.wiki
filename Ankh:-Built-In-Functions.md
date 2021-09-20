@@ -47,3 +47,12 @@ These functions must be called with the _exact_ number of arguments, in the corr
 * Returns:
     - the string representation of the value
 * Description: stringifies the value and returns the result of that
+
+#### keys
+
+* Signature: `keys(dict)`
+* Arguments:
+    - `dict:    dict`
+* Returns:
+    - the keys of the supplied dictionary as an array
+* Description: collects the keys of the supplied dictionary as an array
