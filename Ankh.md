@@ -187,7 +187,7 @@ While expression keys are powerful, they come with a few limitations. Violating 
 
 #### Commands
 
-Command expressions allow you to invoke shell commands on the underlying shell. These expressions will evaluate to the entirety of the command's output to `stdout` as a `string`. Here's the syntax:
+Command expressions allow you to invoke shell commands on the underlying shell. These expressions will synchronously evaluate to the entirety of the command's output to `stdout` as a `string`. Here's the syntax:
 
 ```
 let hello = $(echo hello)
