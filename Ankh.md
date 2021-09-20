@@ -136,6 +136,43 @@ Array indexes must be integers that are greater than or equal to zero and less t
 
 Note that arrays are heterogeneous in Ankh; that is, they can hold elements of different types. To append to an array, use the [`append()`](https://github.com/tamerfrombk/ankh/wiki/Ankh:-Built-In-Functions#append) function.
 
+#### Slices
+
+Pythonic slices are available in Ankh. These allow you to create sub arrays (or slices) of another array.
+
+Here's an example:
+
+```
+let evenNumbers = [2, 4, 6, 8]
+let firstTwo = evenNumbers[0:2]
+```
+
+This snippet creates a 4 element array and extracts the first two elements of it into another array. Note that the `0` is optional and can be left out:
+
+```
+let firstTwo = evenNumbers[:2]
+```
+
+Similarly, the index after the colon can be left out. This defaults to the size of the indexed array:
+
+```
+let lastTwo = evenNumbers[2:]
+```
+
+Leaving both indexes out creates a full copy of the original array:
+
+```
+let allOfThem = evenNumbers[:]
+```
+
+Slice indexes can be expressions that evaluate to positive integers:
+
+```
+let firstTwo = evenNumbers[: 1 + 1] # same as above
+```
+
+If an index is out of bounds or not an integer, the interpreter will report this error.
+
 ### Dictionary
 
 Dictionaries are an implementation of hash tables; they are analogous to the object type in JavaScript.
