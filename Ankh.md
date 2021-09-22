@@ -77,17 +77,47 @@ All of the operators, with the exception of `+` work exclusively with `number`s 
 
 ## Comparison
 
-Ankh also supports the following comparison operators: `<`, `<=`, `>`, `>=`. These operators work for `number`s and `string`s and return a `bool` result; both operands must be the same legal type. For `number`s, the comparison operators work as expected. For `string`s, they are lexicographically compared. 
+Ankh also supports the following comparison operators: `<`, `<=`, `>`, `>=`. These operators work for `number`s and `string`s and return a `bool` result; both operands must be the same legal type. For `number`s, the comparison operators work as expected. For `string`s, they are lexicographically compared.
+
+```
+1 < 1 # false
+1 <= 1 # true
+"foo" < "bar" # false
+"foo" < 42 # compile error
+```
 
 ## Equality
 
 Ankh also has `==` and `!=` operators to check for the equality and lack thereof between two expressions. These operators are defined for `number`, `string`, `bool`, and `nil` and return a `bool` after being evaluated; both operands must be the same legal type.
+
+```
+1 == 1 # true
+1 != 1 # false
+"abc" == "def" # false
+true == true # true
+true == 42 # compile error
+nil == nil # true
+nil == "" # compile error
+```
+
+The last case there is a little interesting: `nil` is its own type and it cannot be compared to any other type.
 
 ## Logical
 
 Ankh has the following logical operators: `&&`, `||`, `!`. These operators only work on `bool`s and will return a `bool`; both operands must be `bool`s. 
 
 Note that _unlike_ most other languages, Ankh does _not_ short circuit the evaluation of these operators.
+
+So `&&` and `||` will evaluate __both__ expressions before deducing a result. `&&` is a boolean AND operation and `||` is a boolean OR operation. `!` inverts the result of a boolean.
+
+```
+true && true # true
+true && false # false
+true || false # true
+false || false # false
+!false # true
+!(1 == 1) # false
+```
 
 ## Expressions
 
