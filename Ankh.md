@@ -24,7 +24,7 @@ fn isWord(str) {
         return false;
     }
 
-    while n >= 0 {
+    while n > 0 {
         if str[n - 1] == " " {
             return false
         }
