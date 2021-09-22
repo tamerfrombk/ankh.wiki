@@ -68,6 +68,13 @@ Ankh supports the following operators for arithmetic which follow PEMDAS: `+`, `
 
 All of the operators, with the exception of `+` work exclusively with `number`s and return the newly evaluated result. `+` can also be used to concatenate `string`s as well as add two `number`s together. Both operands must be the same legal type.
 
+```
+1 + 1 # prints 2
+2 + 3.5 # prints 5.5
+"a" + " walrus" # prints "a walrus"
+"a' + 1 # compile error
+```
+
 ## Comparison
 
 Ankh also supports the following comparison operators: `<`, `<=`, `>`, `>=`. These operators work for `number`s and `string`s and return a `bool` result; both operands must be the same legal type. For `number`s, the comparison operators work as expected. For `string`s, they are lexicographically compared. 
