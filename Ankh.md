@@ -2,11 +2,11 @@ Ankh is a strictly evaluated, procedural, scripting programming language with an
 
 I believe Ankh is on the right track because it very strictly adheres to one policy: internal consistency. A strong internal consistency in the language means a simpler language and all of the benefits (and drawbacks) of that. Ankh attempts to balance the following while adhering to internal consistency of its language rules:
 
-1. syntax complexity - fewer lexemes and production rules generally means a simpler scanner and parser. This is a nicety for the poor devs that have to implement the language :)
+1. syntax complexity - fewer lexemes and production rules generally means a simpler scanner and parser. This is a nicety for the poor developer that has to implement the language as well as being a smaller language :)
 2. semantic complexity - having fewer semantic rules that apply to as many productions as possible. This keeps the learning curve low.
 3. syntactic sugar - these are "nice to haves" that offer users more convenience at the cost of adding semantic complexity. For example, including a `while` loop and `for` loop instead of just using `for`. Sometimes, it's just easier to read a `while` loop.
 4. principle of least surprise - once you learn one of Ankh's rules, it's easy to follow the logic to learn another.
-5. strong error reporting - Ankh tries to get you back and running quickly by being as precise as possible to what went wrong
+5. strong error reporting - Ankh tries to get you back and running quickly by being as precise as possible to what went wrong.
 
 In order to achieve these goals, Ankh borrows features from many languages like C, Javascript, and Python while adding some new ideas into the mix.
 
