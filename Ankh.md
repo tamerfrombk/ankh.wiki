@@ -203,6 +203,13 @@ let firstTwo = evenNumbers[: 1 + 1] # same as above
 
 If an index is out of bounds or not an integer, the interpreter will report this error.
 
+Slices also work on strings:
+
+```
+let myString = "here i am"
+let here = myString[0:4]
+```
+
 ### Dictionary
 
 Dictionaries are an implementation of hash tables; they are analogous to the object type in JavaScript.
