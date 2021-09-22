@@ -19,7 +19,7 @@ Here's a freebie example:
 
 # if we find whitespace, then we got passed a sentence, not a word
 fn isWord(str) {
-    let n = len(word)
+    let n = len(str)
     if n < 2 {
         return false;
     }
