@@ -57,6 +57,16 @@ These functions must be called with the _exact_ number of arguments, in the corr
     - the keys of the supplied dictionary as an array
 * Description: collects the keys of the supplied dictionary as an array
 
+#### export
+
+* Signature: `export(name, value)`
+* Arguments:
+    - `name:    string`
+    - `value:   any`
+* Returns:
+    - true if the value was exported and false otherwise
+* Description: adds `name` as an environment variable within the current process' environment. The `value` can be anything as `export` internally calls `str()`.
+
 #### forEach
 
 UNIMPLEMENTED
