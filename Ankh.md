@@ -329,16 +329,6 @@ let a = 0
 
 `let` defines a new variable in the local scope and initializes it with the provided value. In Ankh, initializing a variable is mandatory. If you don't have a value to initialize yet, set the variable to `nil`. 
 
-Ankh also supports `export` declarations:
-
-```
-export MY_ENV_VAR="abc"
-```
-
-`export` variables are a little different. In addition to declaring the variable in the same manner as `let`, it puts the value of the variable into the program's environment. In this case, the program's environment would have the variable `MY_ENV_VAR` added with the value of `abc`. Note that assigning to an `export`ed environment does not change the exported value any further.
-
-Speaking of assignments...
-
 ### Assignments
 
 In Ankh, assignments are statements:
